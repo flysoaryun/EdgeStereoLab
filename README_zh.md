@@ -2,6 +2,10 @@
 
 [English](README.md) · [编译与运行](docs/setup.md) · [36 组早期筛选数据](benchmarks/screening.csv)
 
+[**网络与权重清单**](experiments/models.md) · [**全部实验索引**](experiments/README.md) · [**38 组深度图和点云**](experiments/gallery/README.md) · [历史实验脚本](research/README.md)
+
+查模型速度和精度时，先看[测试口径](experiments/README.md)。相机与几何问题单列在[标定、扩列和下沿实验](experiments/geometry.md)。
+
 在 RK3588S 上部署双目深度估计。仓库提供 CIRNet 四次迭代的 FP16 推理代码、三组实拍双目样例，以及 LAS2、S²M²、RAFT-Stereo、LightStereo 等模型的对比结果。
 
 **公开版重新编译后，424 × 240 单帧串行推理实测 10.78 Hz**。三核 NPU 共同处理一对图像，连续回放 600 帧，P50 为 93.04 ms，P95 为 94.75 ms，最长 96.94 ms。测试包含校正、补边、网络推理和深度换算，未计入相机采集、发布和显示。

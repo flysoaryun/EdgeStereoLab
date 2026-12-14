@@ -2,6 +2,10 @@
 
 [中文说明](README_zh.md) · [Build and run](docs/setup.md) · [All 36 screening runs](benchmarks/screening.csv)
 
+[**Model catalog**](experiments/models.md) · [**Experiment archive**](experiments/README.md) · [**38 visual comparisons and point clouds**](experiments/gallery/README.md) · [Research scripts](research/README.md)
+
+The archive covers the initial GPU and RKNN comparisons, RealSense streams, fisheye rectification, near-field matching, S²M² on Mali, and the CIRNet optimization trials. The research notes are in Chinese. Tables and scripts use English field names.
+
 Stereo depth on Rockchip RK3588S. This repository provides a fixed-shape [CIRNet](https://github.com/haopengwang073/CIRNet) deployment, three real stereo pairs, and measurements from experiments with CIRNet, LAS2, S²M², RAFT-Stereo and LightStereo.
 
 **10.78 Hz on a fresh build** at 424 × 240 with four refinement steps. One stereo pair runs at a time across the three NPU cores. All 600 replay frames completed within 100 ms. Camera capture and publishing are outside that budget.

@@ -1,0 +1,146 @@
+{
+  "ops_las2l": [
+    {
+      "content_wh": [848,480],
+      "tensor_hw": [480,864],
+      "gops": 147.37324032,
+      "ideal_int8_ms_at_6tops": 24.56220672,
+      "peak_fraction_for_12_84ms": 1.91294445
+    },
+    {
+      "content_wh": [448,256],
+      "tensor_hw": [256,448],
+      "gops": 40.75506893,
+      "ideal_int8_ms_at_6tops": 6.79251149,
+      "peak_fraction_for_12_84ms": 0.5290118
+    },
+    {
+      "content_wh": [320,192],
+      "tensor_hw": [192,320],
+      "gops": 21.83307264,
+      "ideal_int8_ms_at_6tops": 3.63884544,
+      "peak_fraction_for_12_84ms": 0.28339918
+    },
+    {
+      "content_wh": [224,128],
+      "tensor_hw": [128,224],
+      "gops": 10.18876723,
+      "ideal_int8_ms_at_6tops": 1.69812787,
+      "peak_fraction_for_12_84ms": 0.13225295
+    }
+  ],
+  "ops_las2m": [
+    {
+      "content_wh": [848,480],
+      "tensor_hw": [480,864],
+      "gops": 63.31779072,
+      "ideal_int8_ms_at_6tops": 10.55296512,
+      "peak_fraction_for_12_84ms": 0.82188202
+    },
+    {
+      "content_wh": [448,256],
+      "tensor_hw": [256,448],
+      "gops": 17.51010509,
+      "ideal_int8_ms_at_6tops": 2.91835085,
+      "peak_fraction_for_12_84ms": 0.22728589
+    },
+    {
+      "content_wh": [320,192],
+      "tensor_hw": [192,320],
+      "by_operator": {
+        "aten.convolution": 9380413440
+      },
+      "gops": 9.38041344,
+      "ideal_int8_ms_at_6tops": 1.56340224,
+      "peak_fraction_for_12_84ms": 0.1217603
+    },
+    {
+      "content_wh": [224,128],
+      "tensor_hw": [128,224],
+      "by_operator": {
+        "aten.convolution": 4377526272
+      },
+      "gops": 4.37752627,
+      "ideal_int8_ms_at_6tops": 0.72958771,
+      "peak_fraction_for_12_84ms": 0.05682147
+    }
+  ],
+  "ops_las2s": [
+    {
+      "content_wh": [848,480],
+      "tensor_hw": [480,864],
+      "gops": 41.8411008,
+      "ideal_int8_ms_at_6tops": 6.9735168,
+      "peak_fraction_for_12_84ms": 0.54310879
+    },
+    {
+      "content_wh": [448,256],
+      "tensor_hw": [256,448],
+      "gops": 11.57087232,
+      "ideal_int8_ms_at_6tops": 1.92847872,
+      "peak_fraction_for_12_84ms": 0.15019305
+    },
+    {
+      "content_wh": [320,192],
+      "tensor_hw": [192,320],
+      "by_operator": {
+        "aten.convolution": 6198681600
+      },
+      "gops": 6.1986816,
+      "ideal_int8_ms_at_6tops": 1.0331136,
+      "peak_fraction_for_12_84ms": 0.08046056
+    },
+    {
+      "content_wh": [224,128],
+      "tensor_hw": [128,224],
+      "by_operator": {
+        "aten.convolution": 2892718080
+      },
+      "gops": 2.89271808,
+      "ideal_int8_ms_at_6tops": 0.48211968,
+      "peak_fraction_for_12_84ms": 0.03754826
+    }
+  ],
+  "ops_raft_cuda": [
+    {
+      "content_wh": [848,480],
+      "tensor_hw": [480,864],
+      "by_operator": {
+        "aten.bmm": 358318080
+      },
+      "gops": 399.4500096,
+      "ideal_int8_ms_at_6tops": 66.5750016,
+      "peak_fraction_for_12_84ms": 5.18496897
+    },
+    {
+      "content_wh": [448,256],
+      "tensor_hw": [256,448],
+      "by_operator": {
+        "aten.bmm": 51380224
+      },
+      "gops": 110.41747763,
+      "ideal_int8_ms_at_6tops": 18.40291294,
+      "peak_fraction_for_12_84ms": 1.43324867
+    },
+    {
+      "content_wh": [320,192],
+      "tensor_hw": [192,320],
+      "by_operator": {
+        "aten.bmm": 19660800
+      },
+      "gops": 59.14435584,
+      "ideal_int8_ms_at_6tops": 9.85739264,
+      "peak_fraction_for_12_84ms": 0.76770971
+    },
+    {
+      "content_wh": [224,128],
+      "tensor_hw": [128,224],
+      "by_operator": {
+        "aten.bmm": 6422528
+      },
+      "gops": 27.59794688,
+      "ideal_int8_ms_at_6tops": 4.59965781,
+      "peak_fraction_for_12_84ms": 0.3582288
+    }
+  ]
+}

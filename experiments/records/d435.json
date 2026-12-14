@@ -1,0 +1,67 @@
+{
+  "native": {
+    "480x270_60_ir0": {
+      "n": 60,
+      "delivered_hz": 59.9007903,
+      "camera_hz": 59.54212993,
+      "skipped": 0,
+      "valid_pct_mean": 86.78275463
+    },
+    "640x480_30_ir0": {
+      "n": 60,
+      "delivered_hz": 30.02987202,
+      "camera_hz": 30.02977703,
+      "skipped": 0,
+      "valid_pct_mean": 84.75152452
+    },
+    "848x480_10_ir0": {
+      "n": 60,
+      "delivered_hz": 10.0107381,
+      "camera_hz": 10.01084746,
+      "skipped": 0,
+      "valid_pct_mean": 85.62633893
+    },
+    "848x480_10_ir1": {
+      "n": 25,
+      "delivered_hz": 10.01146632,
+      "camera_hz": 10.01037962,
+      "skipped": 0,
+      "valid_pct_mean": 85.77447917,
+      "ir_max_skew_ms": 0.0
+    },
+    "640x480_15_ir1": {
+      "n": 25,
+      "delivered_hz": 15.01680571,
+      "camera_hz": 15.01532096,
+      "skipped": 0,
+      "valid_pct_mean": 84.75566406,
+      "ir_max_skew_ms": 0.0
+    },
+    "480x270_30_ir1": {
+      "n": 25,
+      "delivered_hz": 30.03636882,
+      "camera_hz": 29.9814263,
+      "skipped": 0,
+      "valid_pct_mean": 86.74574074,
+      "ir_max_skew_ms": 0.0
+    }
+  },
+  "passive": {
+    "848x480": {
+      "emitter": 0.0,
+      "n": 45,
+      "hz": 10.01108966,
+      "valid_percent": 22.2084316,
+      "skipped": 0,
+      "max_skew_ms": 0.0
+    },
+    "480x270": {
+      "emitter": 0.0,
+      "n": 45,
+      "hz": 30.03208909,
+      "valid_percent": 40.5920096,
+      "skipped": 0,
+      "max_skew_ms": 0.0
+    }
+  }
+}

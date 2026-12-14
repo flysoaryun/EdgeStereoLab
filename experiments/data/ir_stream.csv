@@ -1,0 +1,10 @@
+variant,workers,target_hz,count,delivered,hz,latency_p95_ms,gap_p95_ms
+las2_l_424x240_fused_mm_edge_ir8__424x240__parallel_fast_stream12x2,2,12.0,150,150,11.972298,115.976594,87.435659
+las2_l_424x240_fused_mm_edge_ir8__424x240__parallel_fast_stream16x3,3,16.0,170,170,15.923299,119.21423,66.708547
+las2_l_448x256_fused_mm__424x240__parallel_fast_stream11x3,3,11.0,140,140,10.897834,248.259044,99.588674
+las2_l_448x256_fused_mm_ir8__424x240__parallel_fast_stream12x2,2,12.0,120,120,11.960205,121.869574,87.449956
+las2_l_448x256_fused_mm_mixed__424x240__parallel_fast_stream16x3,3,16.0,300,300,15.951729,120.997603,66.842706
+las2_l_864x480_fused_mm_ir8__848x480__parallel_fast_stream11x3,3,11.0,100,51,5.367262,532.719139,328.925469
+las2_m_448x256_fused_mm__424x240__parallel_fast_stream12x2,2,12.0,140,140,11.971265,118.554332,89.318826
+las2_m_448x256_fused_mm_ir8__424x240__parallel_fast_stream16x2,2,16.0,150,150,15.983456,74.508304,66.373158
+las2_m_864x480_fused_mm_ir8__848x480__parallel_fast_stream11x3,3,11.0,100,65,6.966416,379.506768,254.273079
