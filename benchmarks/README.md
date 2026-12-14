@@ -1,0 +1,23 @@
+# Benchmark protocol
+
+## Single-frame latency
+
+[latency.csv](latency.csv) contains wall-clock durations in acquisition order within each replay. Six grayscale pairs were preloaded and cycled after six warm-up frames. Each call completes before the next begins. Frequency is the total number of calls divided by elapsed wall time. The median and tail values are percentiles of individual call durations. The original raw pairs and hardware-specific maps are excluded. The [sample pairs](../samples) are rectified inputs for functional checks.
+
+## Quality study
+
+[quality.csv](quality.csv) pools pixels within each dataset. [middlebury.csv](middlebury.csv) gives per-scene EPE. A simple average across scenes gives different weights to the valid pixels.
+
+- **[Middlebury 2006](https://vision.middlebury.edu/stereo/data/scenes2006/)**. 21 half-size pairs from views 1 and 5. Use a central 520 × 240 grayscale crop and score the last 424 columns. Convert the left disparity image to pixels by dividing by two. Keep positive ground truth with a supported right match. EPE is mean absolute disparity error. Bad2 counts errors above 2 px. An edge requires valid ground truth throughout a 5 × 5 window and a disparity range above 3 px.
+- **[Cerberus A1](https://github.com/ShuoYangRobotics/Cerberus)**. 27 pairs, including 26 snow frames from one sequence and one indoor pair. Report the percentage of jointly valid pixels with absolute relative depth change above 10% versus original FP16. This measures agreement. Consecutive frames give limited scene diversity.
+- **[D435i FOD](https://github.com/Victor-sck/Realsense_D435i_FOD_Dataset)**. 55 pairs. Report median absolute difference in centimetres against camera depth between 0.2 and 3 m, intersected with each model's valid mask. The reference has sensor errors and the evaluated pixels can vary by model.
+
+A1 and D435i use padded 424 × 240 inputs. The original FP16 path is the quality reference. Mixed INT8 uses archived outputs. Model agreement on average does not guarantee reliable depth at every boundary. The real captures shipped here are independent of the 103-pair quality study.
+
+## Earlier model screening
+
+[screening.csv](screening.csv) contains 36 measurements at two resolutions on an RK3588S and an RTX 5090 Laptop GPU. The CIRNet rows precede the optimized runtime. LAS2-M on the board used an earlier tiled and filtered pipeline with additional vertical context. The board ran S²M²-S with one refinement and the GPU with three. GPU RAFT-Stereo used its realtime weights and seven iterations. Sample counts vary by run.
+
+The accuracy columns here use only the central 448 × 208 crops of Middlebury Cones and Teddy. Predictions were mapped back to the original pixel grid. The region 84 ≤ x < 443 and 5 ≤ y < 203 contained 139,214 valid pixels including 16,056 edge pixels. The two-scene errors cannot be directly compared with the 21-scene study above.
+
+Please follow the providers' usage terms for the datasets, weights and tools. This repository includes no external dataset frames.
