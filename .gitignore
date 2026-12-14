@@ -52,3 +52,8 @@ __pycache__/
 !/experiments/gallery/depth/*.png
 !/experiments/gallery/preview/*.png
 *.ply
+
+!/docs/overview.png
+!/docs/cirnet.png
+!/docs/over10.png
+!/docs/opening.png

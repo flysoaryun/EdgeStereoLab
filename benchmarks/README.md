@@ -21,3 +21,13 @@ A1 and D435i use padded 424 × 240 inputs. The original FP16 path is the quality
 The accuracy columns here use only the central 448 × 208 crops of Middlebury Cones and Teddy. Predictions were mapped back to the original pixel grid. The region 84 ≤ x < 443 and 5 ≤ y < 203 contained 139,214 valid pixels including 16,056 edge pixels. The two-scene errors cannot be directly compared with the 21-scene study above.
 
 Please follow the providers' usage terms for the datasets, weights and tools. This repository includes no external dataset frames.
+
+## Opening in the calibration board
+
+[Local measurements](../experiments/opening.csv) use the **glare** frame from the [depth gallery](../experiments/gallery/README.md). We selected the two regions after noticing the opening in the image. This is a diagnostic for a single scene, separate from the 103-pair evaluation.
+
+The origin is the upper-left corner of the left 424 × 240 output after removing the 96 context columns. Use half-open bounds. Region A spans x = [291, 304), y = [8, 22) inside the opening. Region B spans the same x interval and y = [39, 51) on the board. For other resolutions, map the native pixel centers to this grid and select the same normalized regions. The 424 output has 182 and 156 samples. The 640 output has 400 and 360. Every selected sample has positive, finite stored depth.
+
+The table reports each patch median in millimetres and their difference A − B, calculated before display rounding. The source PNGs store millimetre-rounded depth. The displayed colour maps share the same logarithmic scale as the full images. The opening is a physical feature and the plotted difference is a model prediction. There is no independent measurement of the background distance.
+
+Run `python -m experiments.readme_figures` at the project root with NumPy, OpenCV, Pillow, Lato and DejaVu Sans Mono installed to regenerate the figures and CSV.
