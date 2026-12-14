@@ -1,0 +1,4 @@
+variant,timing_run,frames,hz,epe_px,bad2_pct,edge_bad2_pct,bottom_epe_px
+fast,measured_fast_600,600,10.852412,0.302951,2.489692,16.778774,0.369398
+mixed,timed_qqqf_424_7_0_300,300,10.588627,0.343605,2.69585,17.482561,0.421036
+strict,measured_strict_60,60,7.125921,0.303385,2.488255,16.76009,0.370587

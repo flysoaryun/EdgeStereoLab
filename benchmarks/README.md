@@ -14,11 +14,26 @@
 
 A1 and D435i use padded 424 × 240 inputs. The original FP16 path is the quality reference. Mixed INT8 uses archived outputs. Model agreement on average does not guarantee reliable depth at every boundary. The real captures shipped here are independent of the 103-pair quality study.
 
-## Earlier model screening
+## Stereo model screening
+
+The [chart](../experiments/figures/screening.svg) combines 14 original board runs and [three additional four-update CIRNet configurations](cirnet_screening.csv) at 424 × 240. The latter rows pair accuracy on the same two RGB crops with previously recorded six-scene grayscale replay speeds. Look up each timing_run in [FP16 stage timings](../experiments/data/cir_fast.csv) or [mixed INT8 timings](../experiments/data/cir_pipeline.csv). Mixed INT8 uses the archived rk_qqqf3_424 predictions. We reran Fast FP16 and Strict FP16 on the RK3588S. The released build and the timed package produced identical disparity arrays for each corresponding mode. Strict also matched the original on both crops.
 
 [screening.csv](screening.csv) contains 36 measurements at two resolutions on an RK3588S and an RTX 5090 Laptop GPU. The CIRNet rows precede the optimized runtime. LAS2-M on the board used an earlier tiled and filtered pipeline with additional vertical context. The board ran S²M²-S with one refinement and the GPU with three. GPU RAFT-Stereo used its realtime weights and seven iterations. Sample counts vary by run.
 
 The accuracy columns here use only the central 448 × 208 crops of Middlebury Cones and Teddy. Predictions were mapped back to the original pixel grid. The region 84 ≤ x < 443 and 5 ≤ y < 203 contained 139,214 valid pixels including 16,056 edge pixels. The two-scene errors cannot be directly compared with the 21-scene study above.
+
+### Reproduce the FP16 accuracy rows
+
+Place the original 450 × 375 Middlebury images im2.png, im6.png and disp2.png in each of `research/data/cones` and `research/data/teddy`. Follow the [board setup](../docs/setup.md) through step 3, then run from the repository root.
+
+```sh
+for mode in fast strict; do
+    taskset -c 4-7 python3 -m research.bench.cirnet_screen --mode "$mode" --output "output/$mode.npz"
+    python3 research/bench/score.py "output/$mode.npz"
+done
+```
+
+The accuracy script passes RGB directly to the native engine. It resizes each crop to 520 × 240, replicates the borders to 544 × 256, discards padding and 96 context columns, and rescales disparity by 448/520. The scorer evaluates the raw predictions before metric depth conversion. The standard camera CLI takes grayscale input. To redraw the chart from the published tables, run `python experiments/chart.py`.
 
 Please follow the providers' usage terms for the datasets, weights and tools. This repository includes no external dataset frames.
 

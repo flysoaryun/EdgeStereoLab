@@ -46,11 +46,13 @@ Rows 2–6 show the five configurations that cleared 10 Hz in the initial screen
 
 ### How speed and accuracy compare
 
-![Early RK3588S screening of 14 configurations. Red bars meet 10 Hz. Shorter charcoal bars mean less disparity error.](experiments/figures/screening.svg)
+![17 RK3588S configurations. Highlighted CIRNet Fast FP16 delivers 10.85 Hz with four updates at 424 × 240 and 0.3030 px EPE.](experiments/figures/screening.svg)
 
-The chart shows the **initial screening**. Its four-update CIRNet row at 3.42 Hz predates the FP16 optimizations above. The dashed line marks 10 Hz. Shorter charcoal bars indicate a smaller mean absolute disparity error (EPE) on two Middlebury crops, Cones and Teddy. The real scenes shown above have no dense ground truth.
+With four updates at 424 × 240, **CIRNet rose from 3.42 to 10.85 Hz (3.17×)**. Mean absolute disparity error (EPE) stayed close to the original on the same Cones and Teddy crops, moving from **0.3034 to 0.3030 px**. Fast FP16 had the lowest EPE among the seven configurations above 10 Hz on this two-scene test.
 
-[36 board and GPU runs](benchmarks/screening.csv) · [Edge and near-field metrics](experiments/data/screen_detail.csv) · [LAS2, RAFT-Stereo and S²M² studies](experiments/README.md)
+The dashed line marks 10 Hz in a six-scene board replay. Shorter dark bars indicate lower error. The real scenes above have no dense ground truth.
+
+[Three optimized CIRNet runs](benchmarks/cirnet_screening.csv) · [36 board and GPU runs](benchmarks/screening.csv) · [Edge and near-field metrics](experiments/data/screen_detail.csv) · [LAS2, RAFT-Stereo and S²M² studies](experiments/README.md)
 
 ## Where mixed INT8 preserves more detail
 

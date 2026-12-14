@@ -1,101 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img"><title>Original RK3588S model screening</title><desc>Configuration throughput and mean absolute disparity error on two crops. Later FP16 improvements are separate.</desc><rect width="1000" height="650" fill="#f7f5ef" rx="6"/><g fill="#242421" font-family="Lato, Arial, sans-serif" font-size="15">
-<text x="26" y="38" font-size="24" fill="#242421" text-anchor="start">RK3588S   /   Stereo model screening</text>
-<text x="26" y="66" font-size="16" fill="#56564f" text-anchor="start">Cones and Teddy EPE   ·   board replay speed before CIRNet optimization</text>
-<text x="26" y="106" font-size="16" fill="#242421" text-anchor="start">Model</text>
-<text x="248" y="106" font-size="16" fill="#242421" text-anchor="start">Output</text>
-<text x="385" y="106" font-size="16" fill="#242421" text-anchor="start">Throughput   /   Hz ↑</text>
-<text x="730" y="106" font-size="16" fill="#242421" text-anchor="start">Disparity EPE   /   px ↓</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 747" role="img">
+<title>RK3588S stereo speed and accuracy</title>
+<desc>Board throughput and disparity error, sorted by speed. The highlighted row is the default four-update CIRNet Fast FP16 build.</desc>
+<rect width="1000" height="747" fill="#f7f5ef" rx="6"/>
+<g fill="#242421" font-family="Lato, Arial, sans-serif" font-size="15">
+<text x="26" y="38" font-size="24" fill="#242421" font-weight="700" text-anchor="start">RK3588S   /   Stereo speed and accuracy</text>
+<text x="26" y="67" font-size="16" fill="#56564f" font-weight="400" text-anchor="start">Six-scene replay speed   ·   Cones and Teddy disparity error</text>
+<text x="974" y="35" font-size="15" fill="#575850" font-weight="400" text-anchor="end">CIRNet · 4 updates · 424 × 240</text>
+<text x="974" y="67" font-size="23" fill="#a73b1a" font-weight="700" text-anchor="end">3.42 → 10.85 Hz    /    3.17×</text>
+<text x="26" y="106" font-size="16" fill="#242421" font-weight="700" text-anchor="start">Model</text>
+<text x="290" y="106" font-size="16" fill="#242421" font-weight="700" text-anchor="start">Output</text>
+<text x="405" y="106" font-size="16" fill="#242421" font-weight="700" text-anchor="start">Throughput   /   Hz ↑</text>
+<text x="728" y="106" font-size="16" fill="#242421" font-weight="700" text-anchor="start">Disparity EPE   /   px ↓</text>
 <rect x="12" y="115" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="137" font-size="15" fill="#242421" text-anchor="start">CIRNet · 0 updates</text>
-<text x="248" y="137" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="126" width="240.92" height="10" rx="3" fill="#c24324"/>
-<rect x="730" y="126" width="150.36" height="10" rx="3" fill="#454943"/>
-<text x="688" y="137" font-size="15" fill="#242421" text-anchor="end">16.06</text>
-<text x="967" y="137" font-size="15" fill="#242421" text-anchor="end">0.578</text>
-<text x="26" y="171" font-size="15" fill="#242421" text-anchor="start">StereoAnything-S</text>
-<text x="248" y="171" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="160" width="216.31" height="10" rx="3" fill="#c24324"/>
-<rect x="730" y="160" width="131.90" height="10" rx="3" fill="#454943"/>
-<text x="688" y="171" font-size="15" fill="#242421" text-anchor="end">14.42</text>
-<text x="967" y="171" font-size="15" fill="#242421" text-anchor="end">0.507</text>
+<text x="26" y="137" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 0 updates</text>
+<text x="290" y="137" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="126" width="224.86" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="126" width="150.36" height="10" rx="3" fill="#454943"/>
+<text x="690" y="137" font-size="15" fill="#242421" font-weight="400" text-anchor="end">16.06</text>
+<text x="974" y="137" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.5783</text>
+<text x="26" y="171" font-size="15" fill="#242421" font-weight="400" text-anchor="start">StereoAnything-S</text>
+<text x="290" y="171" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="160" width="201.89" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="160" width="131.90" height="10" rx="3" fill="#454943"/>
+<text x="690" y="171" font-size="15" fill="#242421" font-weight="400" text-anchor="end">14.42</text>
+<text x="974" y="171" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.5073</text>
 <rect x="12" y="183" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="205" font-size="15" fill="#242421" text-anchor="start">LAS2-L</text>
-<text x="248" y="205" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="194" width="204.48" height="10" rx="3" fill="#c24324"/>
-<rect x="730" y="194" width="165.78" height="10" rx="3" fill="#454943"/>
-<text x="688" y="205" font-size="15" fill="#242421" text-anchor="end">13.63</text>
-<text x="967" y="205" font-size="15" fill="#242421" text-anchor="end">0.638</text>
-<text x="26" y="239" font-size="15" fill="#242421" text-anchor="start">LightStereo-M</text>
-<text x="248" y="239" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="228" width="182.18" height="10" rx="3" fill="#c24324"/>
-<rect x="730" y="228" width="153.05" height="10" rx="3" fill="#454943"/>
-<text x="688" y="239" font-size="15" fill="#242421" text-anchor="end">12.15</text>
-<text x="967" y="239" font-size="15" fill="#242421" text-anchor="end">0.589</text>
+<text x="26" y="205" font-size="15" fill="#242421" font-weight="400" text-anchor="start">LAS2-L</text>
+<text x="290" y="205" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="194" width="190.85" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="194" width="165.78" height="10" rx="3" fill="#454943"/>
+<text x="690" y="205" font-size="15" fill="#242421" font-weight="400" text-anchor="end">13.63</text>
+<text x="974" y="205" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.6376</text>
+<text x="26" y="239" font-size="15" fill="#242421" font-weight="400" text-anchor="start">LightStereo-M</text>
+<text x="290" y="239" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="228" width="170.04" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="228" width="153.05" height="10" rx="3" fill="#454943"/>
+<text x="690" y="239" font-size="15" fill="#242421" font-weight="400" text-anchor="end">12.15</text>
+<text x="974" y="239" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.5886</text>
 <rect x="12" y="251" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="273" font-size="15" fill="#242421" text-anchor="start">LAS2-M + context</text>
-<text x="248" y="273" font-size="15" fill="#575850" text-anchor="start">640 × 352</text>
-<rect x="385" y="262" width="165.13" height="10" rx="3" fill="#c24324"/>
-<rect x="730" y="262" width="89.45" height="10" rx="3" fill="#454943"/>
-<text x="688" y="273" font-size="15" fill="#242421" text-anchor="end">11.01</text>
-<text x="967" y="273" font-size="15" fill="#242421" text-anchor="end">0.344</text>
-<text x="26" y="307" font-size="15" fill="#242421" text-anchor="start">StereoAnything-S</text>
-<text x="248" y="307" font-size="15" fill="#575850" text-anchor="start">640 × 352</text>
-<rect x="385" y="296" width="106.95" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="296" width="105.75" height="10" rx="3" fill="#454943"/>
-<text x="688" y="307" font-size="15" fill="#242421" text-anchor="end">7.13</text>
-<text x="967" y="307" font-size="15" fill="#242421" text-anchor="end">0.407</text>
+<text x="26" y="273" font-size="15" fill="#242421" font-weight="400" text-anchor="start">LAS2-M + context</text>
+<text x="290" y="273" font-size="15" fill="#575850" font-weight="400" text-anchor="start">640 × 352</text>
+<rect x="405" y="262" width="154.12" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="262" width="89.45" height="10" rx="3" fill="#454943"/>
+<text x="690" y="273" font-size="15" fill="#242421" font-weight="400" text-anchor="end">11.01</text>
+<text x="974" y="273" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3440</text>
+<rect x="12" y="285" width="976" height="32" fill="#f9dfcc"/>
+<rect x="12" y="285" width="5" height="32" fill="#a73b1a"/>
+<text x="26" y="307" font-size="15" fill="#a73b1a" font-weight="700" text-anchor="start">CIRNet · 4 updates · Fast FP16</text>
+<text x="290" y="307" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="296" width="151.93" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="296" width="78.77" height="10" rx="3" fill="#454943"/>
+<text x="690" y="307" font-size="15" fill="#a73b1a" font-weight="700" text-anchor="end">10.85</text>
+<text x="974" y="307" font-size="15" fill="#a73b1a" font-weight="700" text-anchor="end">0.3030</text>
 <rect x="12" y="319" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="341" font-size="15" fill="#242421" text-anchor="start">CIRNet · 0 updates</text>
-<text x="248" y="341" font-size="15" fill="#575850" text-anchor="start">640 × 352</text>
-<rect x="385" y="330" width="97.08" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="330" width="105.75" height="10" rx="3" fill="#454943"/>
-<text x="688" y="341" font-size="15" fill="#242421" text-anchor="end">6.47</text>
-<text x="967" y="341" font-size="15" fill="#242421" text-anchor="end">0.407</text>
-<text x="26" y="375" font-size="15" fill="#242421" text-anchor="start">CIRNet · 1 update</text>
-<text x="248" y="375" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="364" width="86.28" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="364" width="88.83" height="10" rx="3" fill="#454943"/>
-<text x="688" y="375" font-size="15" fill="#242421" text-anchor="end">5.75</text>
-<text x="967" y="375" font-size="15" fill="#242421" text-anchor="end">0.342</text>
+<text x="26" y="341" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 4 updates · Mixed INT8</text>
+<text x="290" y="341" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="330" width="148.24" height="10" rx="3" fill="#bb4827"/>
+<rect x="728" y="330" width="89.34" height="10" rx="3" fill="#454943"/>
+<text x="690" y="341" font-size="15" fill="#242421" font-weight="400" text-anchor="end">10.59</text>
+<text x="974" y="341" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3436</text>
+<text x="26" y="375" font-size="15" fill="#242421" font-weight="400" text-anchor="start">StereoAnything-S</text>
+<text x="290" y="375" font-size="15" fill="#575850" font-weight="400" text-anchor="start">640 × 352</text>
+<rect x="405" y="364" width="99.82" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="364" width="105.75" height="10" rx="3" fill="#454943"/>
+<text x="690" y="375" font-size="15" fill="#242421" font-weight="400" text-anchor="end">7.13</text>
+<text x="974" y="375" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.4067</text>
 <rect x="12" y="387" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="409" font-size="15" fill="#242421" text-anchor="start">CIRNet · 2 updates</text>
-<text x="248" y="409" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="398" width="70.39" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="398" width="82.38" height="10" rx="3" fill="#454943"/>
-<text x="688" y="409" font-size="15" fill="#242421" text-anchor="end">4.69</text>
-<text x="967" y="409" font-size="15" fill="#242421" text-anchor="end">0.317</text>
-<text x="26" y="443" font-size="15" fill="#242421" text-anchor="start">CIRNet · 4 updates</text>
-<text x="248" y="443" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="432" width="51.33" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="432" width="78.88" height="10" rx="3" fill="#454943"/>
-<text x="688" y="443" font-size="15" fill="#242421" text-anchor="end">3.42</text>
-<text x="967" y="443" font-size="15" fill="#242421" text-anchor="end">0.303</text>
+<text x="26" y="409" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 4 updates · Strict FP16</text>
+<text x="290" y="409" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="398" width="99.76" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="398" width="78.88" height="10" rx="3" fill="#454943"/>
+<text x="690" y="409" font-size="15" fill="#242421" font-weight="400" text-anchor="end">7.13</text>
+<text x="974" y="409" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3034</text>
+<text x="26" y="443" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 0 updates</text>
+<text x="290" y="443" font-size="15" fill="#575850" font-weight="400" text-anchor="start">640 × 352</text>
+<rect x="405" y="432" width="90.61" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="432" width="105.75" height="10" rx="3" fill="#454943"/>
+<text x="690" y="443" font-size="15" fill="#242421" font-weight="400" text-anchor="end">6.47</text>
+<text x="974" y="443" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.4067</text>
 <rect x="12" y="455" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="477" font-size="15" fill="#242421" text-anchor="start">CIRNet · 1 update</text>
-<text x="248" y="477" font-size="15" fill="#575850" text-anchor="start">640 × 352</text>
-<rect x="385" y="466" width="40.12" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="466" width="73.92" height="10" rx="3" fill="#454943"/>
-<text x="688" y="477" font-size="15" fill="#242421" text-anchor="end">2.67</text>
-<text x="967" y="477" font-size="15" fill="#242421" text-anchor="end">0.284</text>
-<text x="26" y="511" font-size="15" fill="#242421" text-anchor="start">CIRNet · 2 updates</text>
-<text x="248" y="511" font-size="15" fill="#575850" text-anchor="start">640 × 352</text>
-<rect x="385" y="500" width="33.80" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="500" width="69.19" height="10" rx="3" fill="#454943"/>
-<text x="688" y="511" font-size="15" fill="#242421" text-anchor="end">2.25</text>
-<text x="967" y="511" font-size="15" fill="#242421" text-anchor="end">0.266</text>
+<text x="26" y="477" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 1 update</text>
+<text x="290" y="477" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="466" width="80.53" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="466" width="88.83" height="10" rx="3" fill="#454943"/>
+<text x="690" y="477" font-size="15" fill="#242421" font-weight="400" text-anchor="end">5.75</text>
+<text x="974" y="477" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3417</text>
+<text x="26" y="511" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 2 updates</text>
+<text x="290" y="511" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="500" width="65.70" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="500" width="82.38" height="10" rx="3" fill="#454943"/>
+<text x="690" y="511" font-size="15" fill="#242421" font-weight="400" text-anchor="end">4.69</text>
+<text x="974" y="511" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3168</text>
 <rect x="12" y="523" width="976" height="32" fill="#eeece5"/>
-<text x="26" y="545" font-size="15" fill="#242421" text-anchor="start">CIRNet · 4 updates</text>
-<text x="248" y="545" font-size="15" fill="#575850" text-anchor="start">640 × 352</text>
-<rect x="385" y="534" width="25.60" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="534" width="67.77" height="10" rx="3" fill="#454943"/>
-<text x="688" y="545" font-size="15" fill="#242421" text-anchor="end">1.71</text>
-<text x="967" y="545" font-size="15" fill="#242421" text-anchor="end">0.261</text>
-<text x="26" y="579" font-size="15" fill="#242421" text-anchor="start">S²M²-S · 1 update</text>
-<text x="248" y="579" font-size="15" fill="#575850" text-anchor="start">424 × 240</text>
-<rect x="385" y="568" width="13.28" height="10" rx="3" fill="#a6a69b"/>
-<rect x="730" y="568" width="82.61" height="10" rx="3" fill="#454943"/>
-<text x="688" y="579" font-size="15" fill="#242421" text-anchor="end">0.89</text>
-<text x="967" y="579" font-size="15" fill="#242421" text-anchor="end">0.318</text>
-<path d="M535 116 V595" stroke="#282822" stroke-dasharray="4 4"/>
-<text x="535" y="626" font-size="14" fill="#575850" text-anchor="middle">10 Hz</text>
+<text x="26" y="545" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 4 updates · Original</text>
+<text x="290" y="545" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="534" width="47.91" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="534" width="78.88" height="10" rx="3" fill="#454943"/>
+<text x="690" y="545" font-size="15" fill="#242421" font-weight="400" text-anchor="end">3.42</text>
+<text x="974" y="545" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3034</text>
+<text x="26" y="579" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 1 update</text>
+<text x="290" y="579" font-size="15" fill="#575850" font-weight="400" text-anchor="start">640 × 352</text>
+<rect x="405" y="568" width="37.45" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="568" width="73.92" height="10" rx="3" fill="#454943"/>
+<text x="690" y="579" font-size="15" fill="#242421" font-weight="400" text-anchor="end">2.67</text>
+<text x="974" y="579" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.2843</text>
+<rect x="12" y="591" width="976" height="32" fill="#eeece5"/>
+<text x="26" y="613" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 2 updates</text>
+<text x="290" y="613" font-size="15" fill="#575850" font-weight="400" text-anchor="start">640 × 352</text>
+<rect x="405" y="602" width="31.55" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="602" width="69.19" height="10" rx="3" fill="#454943"/>
+<text x="690" y="613" font-size="15" fill="#242421" font-weight="400" text-anchor="end">2.25</text>
+<text x="974" y="613" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.2661</text>
+<text x="26" y="647" font-size="15" fill="#242421" font-weight="400" text-anchor="start">CIRNet · 4 updates</text>
+<text x="290" y="647" font-size="15" fill="#575850" font-weight="400" text-anchor="start">640 × 352</text>
+<rect x="405" y="636" width="23.89" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="636" width="67.77" height="10" rx="3" fill="#454943"/>
+<text x="690" y="647" font-size="15" fill="#242421" font-weight="400" text-anchor="end">1.71</text>
+<text x="974" y="647" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.2607</text>
+<rect x="12" y="659" width="976" height="32" fill="#eeece5"/>
+<text x="26" y="681" font-size="15" fill="#242421" font-weight="400" text-anchor="start">S²M²-S · 1 update</text>
+<text x="290" y="681" font-size="15" fill="#575850" font-weight="400" text-anchor="start">424 × 240</text>
+<rect x="405" y="670" width="12.40" height="10" rx="3" fill="#a6a69b"/>
+<rect x="728" y="670" width="82.61" height="10" rx="3" fill="#454943"/>
+<text x="690" y="681" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.89</text>
+<text x="974" y="681" font-size="15" fill="#242421" font-weight="400" text-anchor="end">0.3177</text>
+<path d="M545 116 V693" stroke="#282822" stroke-dasharray="4 4"/>
+<text x="545" y="723" font-size="14" fill="#575850" font-weight="400" text-anchor="middle">10 Hz</text>
 </g></svg>

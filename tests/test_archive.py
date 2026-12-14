@@ -2,13 +2,15 @@
 
 import csv
 import json
-from pathlib import Path
 import unittest
 from collections import Counter
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
 import cv2 as cv
 import numpy as np
+
 from experiments import build_tables
 from experiments.gallery.view import points, preview
 
@@ -52,6 +54,26 @@ class Archive(unittest.TestCase):
                     float(match[0][col]), float(r[col]), delta=0.00006
                 )
             self.assertEqual(float(match[0]["n"]), float(r["frames"]))
+
+    def test_optimized_screening(self):
+        variants = rows(ROOT / "benchmarks/cirnet_screening.csv")
+        self.assertCountEqual(
+            [r["variant"] for r in variants], ["fast", "strict", "mixed"]
+        )
+        timings = {
+            row["variant"]: row
+            for source in ("cir_fast", "cir_pipeline")
+            for row in rows(EXP / "data" / f"{source}.csv")
+        }
+        chart = (EXP / "figures/screening.svg").read_text()
+        for r in variants:
+            run = timings[r["timing_run"]]
+            self.assertEqual(run["n"], r["frames"])
+            self.assertEqual(run.get("hz", run.get("delivered_hz")), r["hz"])
+            self.assertIn(f">{float(r['hz']):.2f}</text>", chart)
+            self.assertIn(f">{float(r['epe_px']):.4f}</text>", chart)
+        self.assertIn("CIRNet · 4 updates · Fast FP16", chart)
+        self.assertIn("CIRNet · 4 updates · Original", chart)
 
     def test_study(self):
         frames = rows(EXP / "data/cir_103.csv")

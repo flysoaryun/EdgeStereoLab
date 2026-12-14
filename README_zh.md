@@ -46,11 +46,13 @@
 
 ### 速度和精度怎么选？
 
-![RK3588S 的 14 组早期筛选。朱红色条表示达到 10 Hz，右侧深灰条越短，平均视差误差越小。](experiments/figures/screening.svg)
+![RK3588S 上的 17 组配置。高亮行为四次细化的 CIRNet Fast FP16，输出 424 × 240，实测 10.85 Hz，EPE 为 0.3030 px。](experiments/figures/screening.svg)
 
-这张图记录的是**早期筛选**。其中四次细化的 CIRNet 在 424 × 240 下只有 3.42 Hz，后来才通过 FP16 优化达到 10.85 Hz。虚线标出 10 Hz 门槛，右侧深灰条越短，平均绝对视差误差（EPE）越小。误差取自 Middlebury 的 Cones、Teddy 两张真值图，前三组实拍场景没有稠密真值。
+保留四次细化和 424 × 240 输出，**CIRNet 从 3.42 Hz 提升至 10.85 Hz，达到初版的 3.17 倍**。在同样的 Cones 和 Teddy 裁剪图上，平均绝对视差误差（EPE）从 **0.3034 px 变为 0.3030 px**，基本持平。在超过 10 Hz 的七组配置中，Fast FP16 在这两张图上的 EPE 最低。
 
-[36 组板端与 GPU 测试](benchmarks/screening.csv) · [边缘、下沿和近场指标](experiments/data/screen_detail.csv) · [LAS2、RAFT-Stereo 与 S²M² 实验](experiments/README.md)
+虚线标出六场景板端回放的 10 Hz 门槛，右侧深灰条越短，误差越小。上面的三个实拍场景没有稠密真值。
+
+[三组 CIRNet 优化结果](benchmarks/cirnet_screening.csv) · [36 组板端与 GPU 测试](benchmarks/screening.csv) · [边缘、下沿和近场指标](experiments/data/screen_detail.csv) · [LAS2、RAFT-Stereo 与 S²M² 实验](experiments/README.md)
 
 ## 混合 INT8 保住了一个容易漏掉的圆孔
 

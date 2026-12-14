@@ -37,9 +37,11 @@
 
 ## 04 · 换模型与分块
 
-![板端早期筛选，帧率与误差](figures/screening.svg)
+![RK3588S 上 14 组早期配置与 3 组 CIRNet 优化结果](figures/screening.svg)
 
-[36 组主机和板端筛选](../benchmarks/screening.csv) · [底部、有效率和三个实拍区域](data/screen_detail.csv) · [处理耗时明细](records/screen.json)
+高亮行是四次细化的 CIRNet Fast FP16，输出 424 × 240。相同配置的初版（Original）为 3.42 Hz，加速后为 10.85 Hz。两张真值图上的 EPE 从 0.3034 px 变为 0.3030 px，边缘 Bad2 从 16.76% 变为 16.78%。
+
+[三组 CIRNet 优化结果](../benchmarks/cirnet_screening.csv) · [36 组主机和板端筛选](../benchmarks/screening.csv) · [底部、有效率和三个实拍区域](data/screen_detail.csv) · [处理耗时明细](records/screen.json)
 
 这一轮的真值区域改为 Cones 和 Teddy 的 448 × 208 中央裁剪，139,214 个有效点。边缘 Bad2 只看 5 × 5 邻域真值全部有效且极差超过 3 px 的点，误差大于 2 px 计错。下部 EPE 对 y ≥ 166 的有效点统计。前述 448 × 256 实验和后面的 21 场景实验使用不同评分区域。详见[评测说明](../benchmarks/README.md)。实拍桌下、椅轮和鞋尖误差的参照来自稀疏匹配。
 
