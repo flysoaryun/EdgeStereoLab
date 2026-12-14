@@ -55,10 +55,21 @@ def cover(stats):
     ok = (z > 0) & (z < 6) & (dist > 0) & (i > 690) & (i < w) & (j >= 0) & (j < H)
     px = i[ok]
     py = j[ok]
-    # The cover uses two inks. Only the scientific figures use a metric color scale.
+    # Map camera depth to warm foreground and cool background tones on the cover.
     paper = np.array([247, 245, 239], dtype=np.float32)
-    tone = np.clip((np.log(z[ok]) - np.log(0.24)) / np.log(5.5), 0, 1)[:, None]
-    ink = (1 - tone) * np.array([205, 53, 15]) + tone * np.array([34, 34, 31])
+    stops_m = np.array([0.15, 0.26, 0.48, 0.80, 1.70, 5.60])
+    palette = np.array(
+        [
+            [231, 162, 75],
+            [227, 121, 69],
+            [203, 82, 62],
+            [54, 78, 129],
+            [35, 106, 152],
+            [86, 161, 172],
+        ]
+    )
+    log_z = np.log(z[ok])
+    ink = np.column_stack([np.interp(log_z, np.log(stops_m), c) for c in palette.T])
     screen = np.zeros((H, w, 3), np.float32)
     depth = np.full((H, w), np.inf, np.float32)
     np.minimum.at(depth, (py, px), dist[ok])
