@@ -1,4 +1,4 @@
-![EdgeStereoLab · RK3588S 双目深度。CIRNet FP16 在 424 × 240 下实测 10.85 Hz。右图来自桌下场景的实测深度点云。](docs/overview.png)
+![EdgeStereoLab · RK3588S 双目深度。CIRNet FP16 在 424 × 240 下实测 10.85 Hz。右图来自实拍椅轮的深度点云。](docs/overview.png)
 
 <p align="center">
   <a href="README.md"><b>English</b></a> &nbsp; · &nbsp;
@@ -82,16 +82,16 @@
 
 ## 运行样例
 
-**电脑上看点云**只需要 NumPy 和 OpenCV。在仓库根目录执行下面的命令，即可从已有深度数据导出封面中的桌下场景点云。
+**电脑上看点云**只需要 NumPy 和 OpenCV。在仓库根目录执行下面的命令，即可从已有深度数据导出封面中的椅轮点云。
 
 ```sh
-python experiments/gallery/view.py --cloud fast --scene desk --out desk.ply
+python experiments/gallery/view.py --cloud fast --scene wheel --out chair.ply
 ```
 
 **在 RK3588S 上推理**，先按[部署指南](docs/setup.md)获取模型、编译 RKNN 子图和板端运行库，再执行以下命令。
 
 ```sh
-taskset -c 4-7 python3 runtime/stereo.py samples/desk/left.png samples/desk/right.png \
+taskset -c 4-7 python3 runtime/stereo.py samples/wheel/left.png samples/wheel/right.png \
     --fb 17.952662056042673 --frames 60
 ```
 

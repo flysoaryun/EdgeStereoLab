@@ -41,31 +41,31 @@ def depths(key):
 
 
 def cover(stats):
-    # A perspective projection of the released under-desk point cloud, with a z-buffer.
-    z = depths("fast")[SCENES.index("desk")]
+    # A perspective projection of the released wheel point cloud, with a z-buffer.
+    z = depths("fast")[SCENES.index("wheel")]
     x, y, _ = points(z).transpose(2, 0, 1)
-    az, el = np.deg2rad([14, -12])
-    u = x * np.cos(az) + (z - 0.42) * np.sin(az)
-    v = -x * np.sin(az) + (z - 0.42) * np.cos(az)
+    az, el = np.deg2rad([12, -8])
+    u = x * np.cos(az) + (z - 0.38) * np.sin(az)
+    v = -x * np.sin(az) + (z - 0.38) * np.cos(az)
     h = y * np.cos(el) + v * np.sin(el)
-    dist = 0.64 + v * np.cos(el) - y * np.sin(el)
+    dist = 0.49 + v * np.cos(el) - y * np.sin(el)
     w, H = 1760, 492
-    i = np.rint(1260 + 440 * u / dist).astype(int)
-    j = np.rint(260 + 440 * h / dist).astype(int)
+    i = np.rint(1310 + 486 * u / dist).astype(int)
+    j = np.rint(218 + 486 * h / dist).astype(int)
     ok = (z > 0) & (z < 6) & (dist > 0) & (i > 690) & (i < w) & (j >= 0) & (j < H)
     px = i[ok]
     py = j[ok]
-    # Map camera depth to warm foreground and cool background tones on the cover.
+    # Map camera depth to teal, blue and violet on the cover.
     paper = np.array([247, 245, 239], dtype=np.float32)
     stops_m = np.array([0.15, 0.26, 0.48, 0.80, 1.70, 5.60])
     palette = np.array(
         [
-            [231, 162, 75],
-            [227, 121, 69],
-            [203, 82, 62],
-            [54, 78, 129],
-            [35, 106, 152],
-            [86, 161, 172],
+            [98, 188, 170],
+            [38, 157, 168],
+            [21, 111, 171],
+            [41, 75, 159],
+            [81, 70, 146],
+            [134, 132, 185],
         ]
     )
     log_z = np.log(z[ok])

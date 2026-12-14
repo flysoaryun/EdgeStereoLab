@@ -1,4 +1,4 @@
-![EdgeStereoLab — Stereo depth on RK3588S. CIRNet FP16 at 10.85 Hz, 424 × 240. The point cloud is reconstructed from the scene under the desk.](docs/overview.png)
+![EdgeStereoLab — Stereo depth on RK3588S. CIRNet FP16 at 10.85 Hz, 424 × 240. The point cloud is reconstructed from the chair scene.](docs/overview.png)
 
 <p align="center">
   <a href="README_zh.md"><b>中文</b></a> &nbsp; · &nbsp;
@@ -82,16 +82,16 @@ This separate **103-pair study** used three references. Only the Middlebury pair
 
 ## Try it
 
-**On a laptop** you can export the under-desk point cloud shown on the cover from the included depth data. From the repository root, with NumPy and OpenCV installed, run
+**On a laptop** you can export the chair point cloud shown on the cover from the included depth data. From the repository root, with NumPy and OpenCV installed, run
 
 ```sh
-python experiments/gallery/view.py --cloud fast --scene desk --out desk.ply
+python experiments/gallery/view.py --cloud fast --scene wheel --out chair.ply
 ```
 
 **On RK3588S** follow the [build guide](docs/setup.md) to fetch the pinned model, compile the RKNN stages and build the runtime. Then run
 
 ```sh
-taskset -c 4-7 python3 runtime/stereo.py samples/desk/left.png samples/desk/right.png \
+taskset -c 4-7 python3 runtime/stereo.py samples/wheel/left.png samples/wheel/right.png \
     --fb 17.952662056042673 --frames 60
 ```
 
