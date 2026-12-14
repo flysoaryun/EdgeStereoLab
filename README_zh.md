@@ -36,11 +36,13 @@
 
 [逐帧记录](benchmarks/latency.csv) · [各阶段耗时](experiments/data/cir_fast.csv) · [多帧并行吞吐与单帧延迟](experiments/data/cir_pipeline.csv)
 
-## 另外五种超过 10 Hz 的配置
+## RK3588S 超过 10 Hz 的实测对比 · 最终方案与五组基线
 
-![同一组三个场景。五种板端配置按频率排序，从零次细化的 CIRNet 16.06 Hz 到 LAS2-M 11.01 Hz。](docs/over10.png)
+前两行都是 CIRNet，输出均为 424 × 240。**第一行是最终采用的四次细化版（Fast FP16，10.85 Hz）**，第二行跳过细化，达到 **16.06 Hz**。可以重点对比前景椅轮和桌下细腿的轮廓。
 
-这五种配置中，**零次细化的 CIRNet 最快**，达到 16.06 Hz。**LAS2-M** 保留了 640 × 352 的输出，实测 11.01 Hz，在下面两张真值图上的平均视差误差最低。为了对齐各列，图中缩小了 LAS2-M 的展示尺寸，[画廊](experiments/gallery/README.md)保留了原始分辨率。
+![同一组三个场景。首行为四次细化的 CIRNet 10.85 Hz，后面依次为零次细化的 CIRNet、LightStereo-S、LAS2-L、LightStereo-M 和 LAS2-M。](docs/over10.png)
+
+第 2–6 行是早期筛选中超过 10 Hz 的五组配置，按频率从高到低排列。其中 **LAS2-M** 在 Cones 和 Teddy 两张真值图上的平均视差误差最低，输出 640 × 352，实测 11.01 Hz。图中缩小了 LAS2-M 的展示尺寸，[画廊](experiments/gallery/README.md)保留了原始分辨率。
 
 ### 速度和精度怎么选？
 

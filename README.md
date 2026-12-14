@@ -36,11 +36,13 @@ After warm-up, the board cycled through six 1920 × 1080 grayscale pairs in memo
 
 [Per-frame trace](benchmarks/latency.csv) · [Stage timings](experiments/data/cir_fast.csv) · [Parallel throughput vs. latency](experiments/data/cir_pipeline.csv)
 
-## Five more configurations above 10 Hz
+## Above 10 Hz on RK3588S · CIRNet and five baselines
 
-![Five RK3588S configurations above 10 Hz. Each row uses the same three scenes, ordered from CIRNet with zero updates at 16.06 Hz to LAS2-M at 11.01 Hz.](docs/over10.png)
+The first two rows show the same scenes at 424 × 240. **Our default is CIRNet with four updates (Fast FP16, 10.85 Hz)**. Skipping refinement reaches **16.06 Hz**. Compare the front wheel and the thin legs under the desk.
 
-**CIRNet with zero updates** ran fastest at 16.06 Hz. **LAS2-M** retained a 640 × 352 output at 11.01 Hz and had the lowest disparity error among these five configurations. Its predictions are scaled down here to align the columns. The gallery keeps their original resolution.
+![CIRNet with four updates at 10.85 Hz, followed by zero-update CIRNet, LightStereo-S, LAS2-L, LightStereo-M and LAS2-M on three scenes.](docs/over10.png)
+
+Rows 2–6 show the five configurations that cleared 10 Hz in the initial screening, ordered by speed. Among those five, **LAS2-M** had the lowest disparity error on Cones and Teddy. It ran at 11.01 Hz with 640 × 352 output, shown here at reduced size. The [gallery](experiments/gallery/README.md) keeps the original resolution.
 
 ### How speed and accuracy compare
 

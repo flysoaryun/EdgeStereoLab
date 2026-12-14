@@ -121,8 +121,11 @@ def grid(file, rows):
             if native != (240, 424):
                 tile = tile.resize((cell, 240), Image.Resampling.NEAREST)
             canvas.paste(tile, (start + col * 434, y))
+        if key == "fast":
+            d.rectangle((0, y, 6, y + 239), fill=RED)
+            label(d, 27, y + 24, "DEFAULT", 18, RED, "Heavy")
         label(d, 27, y + 64, name, 28, TEXT, "Heavy")
-        label(d, 27, y + 101, subtitle, 23, MUTED, "Regular")
+        label(d, 27, y + 101, subtitle, 22, MUTED, "Regular")
         if hz:
             label(d, 27, y + 146, f"{hz:.2f} Hz", 32, RED, "Heavy")
         label(d, 27, y + 186, f"{native[1]} × {native[0]}", 22, MUTED, "Mono")
@@ -251,12 +254,13 @@ def main():
     fast = data("cir_fast")["measured_fast_600"]
     mixed = data("cir_pipeline")["timed_qqqf_424_7_0_300"]
     cover(fast)
+    default = ("fast", "CIRNet", "4 updates · Fast FP16", fast["hz"])
     grid(
         "cirnet.png",
         [
             ("left", "Left image", "Rectified crop", None),
-            ("fast", "CIRNet", "Fast FP16", fast["hz"]),
-            ("mixed", "CIRNet", "Mixed INT8", mixed["hz"]),
+            default,
+            ("mixed", "CIRNet", "4 updates · Mixed INT8", mixed["hz"]),
         ],
     )
     names = {
@@ -267,16 +271,14 @@ def main():
         "las": ("LAS2-M", "Extra context"),
     }
     with (DATA / "data/screen_detail.csv").open() as f:
-        data = [
+        screening = [
             (r["variant"], float(r["hz"]))
             for r in csv.DictReader(f)
             if not r["variant"].startswith("gpu_") and float(r["hz"]) > 10
         ]
-    assert {k for k, _ in data} == set(names)
-    grid(
-        "over10.png",
-        [(k, *names[k], hz) for k, hz in sorted(data, key=lambda t: -t[1])],
-    )
+    assert {k for k, _ in screening} == set(names)
+    baselines = [(k, *names[k], hz) for k, hz in sorted(screening, key=lambda t: -t[1])]
+    grid("over10.png", [default, *baselines])
 
 
 if __name__ == "__main__":
