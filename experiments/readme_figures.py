@@ -41,23 +41,23 @@ def depths(key):
 
 
 def cover(stats):
-    # A perspective projection of the released wheel point cloud, with a z-buffer.
-    z = depths("fast")[0]
+    # A perspective projection of the released under-desk point cloud, with a z-buffer.
+    z = depths("fast")[SCENES.index("desk")]
     x, y, _ = points(z).transpose(2, 0, 1)
-    az, el = np.deg2rad([12, -8])
-    u = x * np.cos(az) + (z - 0.38) * np.sin(az)
-    v = -x * np.sin(az) + (z - 0.38) * np.cos(az)
+    az, el = np.deg2rad([14, -12])
+    u = x * np.cos(az) + (z - 0.42) * np.sin(az)
+    v = -x * np.sin(az) + (z - 0.42) * np.cos(az)
     h = y * np.cos(el) + v * np.sin(el)
-    dist = 0.49 + v * np.cos(el) - y * np.sin(el)
+    dist = 0.64 + v * np.cos(el) - y * np.sin(el)
     w, H = 1760, 492
-    i = np.rint(1310 + 486 * u / dist).astype(int)
-    j = np.rint(218 + 486 * h / dist).astype(int)
+    i = np.rint(1260 + 440 * u / dist).astype(int)
+    j = np.rint(260 + 440 * h / dist).astype(int)
     ok = (z > 0) & (z < 6) & (dist > 0) & (i > 690) & (i < w) & (j >= 0) & (j < H)
     px = i[ok]
     py = j[ok]
     # The cover uses two inks. Only the scientific figures use a metric color scale.
     paper = np.array([247, 245, 239], dtype=np.float32)
-    tone = np.clip((np.log(z[ok]) - np.log(0.19)) / np.log(4.2), 0, 1)[:, None]
+    tone = np.clip((np.log(z[ok]) - np.log(0.24)) / np.log(5.5), 0, 1)[:, None]
     ink = (1 - tone) * np.array([205, 53, 15]) + tone * np.array([34, 34, 31])
     screen = np.zeros((H, w, 3), np.float32)
     depth = np.full((H, w), np.inf, np.float32)
